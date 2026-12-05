@@ -1,0 +1,31 @@
+import { defineConfig } from 'vite'
+import vue from '@vitejs/plugin-vue'
+
+// 本地开发时，通过 Vite dev server 代理各家大模型 API，解决浏览器 CORS 跨域问题。
+// API Key 只存在用户本机浏览器，不经过任何第三方服务器。
+export default defineConfig({
+  plugins: [vue()],
+  server: {
+    port: 5173,
+    proxy: {
+      // DeepSeek 官方 API
+      '/ds-api': {
+        target: 'https://api.deepseek.com',
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/ds-api/, '')
+      },
+      // 火山方舟（豆包）OpenAI 兼容端点
+      '/ark-api': {
+        target: 'https://ark.cn-beijing.volces.com',
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/ark-api/, '')
+      },
+      // 腾讯混元 OpenAI 兼容端点
+      '/hunyuan-api': {
+        target: 'https://api.hunyuan.cloud.tencent.com',
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/hunyuan-api/, '')
+      }
+    }
+  }
+})
