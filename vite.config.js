@@ -20,11 +20,17 @@ export default defineConfig({
         changeOrigin: true,
         rewrite: (path) => path.replace(/^\/ark-api/, '')
       },
-      // 腾讯混元 OpenAI 兼容端点
+      // 腾讯 TokenHub（混元 / 多模型网关）OpenAI 兼容端点
       '/hunyuan-api': {
-        target: 'https://api.hunyuan.cloud.tencent.com',
+        target: 'https://tokenhub.tencentmaas.com',
         changeOrigin: true,
         rewrite: (path) => path.replace(/^\/hunyuan-api/, '')
+      },
+      // 博查搜索（联网功能）
+      '/bocha-api': {
+        target: 'https://api.bochaai.com',
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/bocha-api/, '')
       }
     }
   }
