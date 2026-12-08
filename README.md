@@ -61,7 +61,7 @@ npm run dev
 2. 左侧菜单 →「API Keys」→「创建 API Key」→ 复制 `sk-` 开头那串
 3. 回 AI 并排 →「设置 API Key」→ DeepSeek 栏粘贴，模型留空（默认 `deepseek-chat`）
 
-⚠️ 需要充值才能用（充 ¥10 够用几个月）；开启联网时会自动切到 `deepseek-flash`，不用手动改。
+⚠️ 需要充值才能用（充 ¥10 够用一段时间）；开启联网时会自动切到 `deepseek-flash`，不用手动改。
 
 ### 2️⃣ 豆包（火山方舟）—— 坑最多，仔细看
 
