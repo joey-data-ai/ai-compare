@@ -1,12 +1,15 @@
 {
   "name": "ai-compare",
   "private": true,
-  "version": "0.0.0",
+  "version": "0.1.0",
   "type": "module",
+  "main": "main.cjs",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "electron:dev": "electron .",
+    "electron:build": "vite build && electron-builder --mac --arm64 --x64"
   },
   "dependencies": {
     "marked": "^18.4.0",
@@ -14,6 +17,30 @@
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^6.0.11",
+    "electron": "^37.7.0",
+    "electron-builder": "^26.0.12",
     "vite": "^8.4.0"
+  },
+  "build": {
+    "appId": "com.aicompare.app",
+    "productName": "AI 并排",
+    "files": [
+      "dist/**/*",
+      "main.cjs"
+    ],
+    "mac": {
+      "category": "public.app-category.productivity",
+      "target": [
+        { "target": "dmg", "arch": ["arm64", "x64"] }
+      ]
+    },
+    "win": {
+      "target": [
+        { "target": "nsis", "arch": ["x64"] }
+      ]
+    },
+    "directories": {
+      "output": "release"
+    }
   }
 }

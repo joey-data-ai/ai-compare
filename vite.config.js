@@ -5,6 +5,17 @@ import vue from '@vitejs/plugin-vue'
 // API Key 只存在用户本机浏览器，不经过任何第三方服务器。
 export default defineConfig({
   plugins: [vue()],
+  // Electron 打包后用 file:// 协议加载，资源路径必须相对
+  base: './',
+  build: {
+    rollupOptions: {
+      output: {
+        // 关键：打包成 IIFE（不用 ES module），否则 file:// 下 module 脚本被 Chromium CORS 拦截 → 白屏
+        format: 'iife',
+        inlineDynamicImports: true
+      }
+    }
+  },
   server: {
     port: 5173,
     proxy: {

@@ -237,7 +237,10 @@ const statusLabel = (s) => ({ idle: '等待', streaming: '生成中…', done: '
   <div class="page">
     <!-- 顶栏 -->
     <header class="topbar">
-      <div class="logo">⚡ AI 并排</div>
+      <div class="logo-wrap">
+        <div class="logo">⚡ AI 并排</div>
+        <div class="slogan">所有答案尽在一页</div>
+      </div>
       <div class="actions">
         <button @click="resetAll">新会话</button>
         <button class="primary" @click="openSettings">设置 API Key</button>
@@ -372,7 +375,9 @@ html, body, #app { height: 100%; overflow: hidden; }
 
 /* 顶栏 */
 .topbar { display: flex; justify-content: space-between; align-items: center; flex: none; }
+.logo-wrap { display: flex; align-items: baseline; gap: 12px; }
 .logo { font-size: 20px; font-weight: 800; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.slogan { font-size: 13px; color: var(--muted); letter-spacing: 0.5px; }
 .actions button { margin-left: 8px; padding: 7px 14px; border: 1px solid var(--border); background: var(--panel); color: var(--text); border-radius: 8px; cursor: pointer; font-size: 13px; }
 .actions .primary { background: var(--grad); border: none; color: #fff; font-weight: 700; }
 

@@ -1,6 +1,17 @@
 // 可插拔 Provider 配置：新增一家模型，只需在这里加一个配置块，主逻辑零改动。
 // 所有家都按 OpenAI Chat Completions 风格统一适配。
 
+// 判断运行环境：Electron 打包后加载 file:// 协议，无 Vite 代理，需直连真实域名
+// Vite dev server 时走 http://localhost，继续用 /xxx-api 代理路径解决浏览器 CORS
+const IS_ELECTRON = window.location.protocol === 'file:'
+
+// 各家用真实域名（仅 Electron 打包环境用）
+const REAL_BASE = {
+  deepseek: 'https://api.deepseek.com',
+  doubao: 'https://ark.cn-beijing.volces.com',
+  hunyuan: 'https://tokenhub.tencentmaas.com'
+}
+
 export const PROVIDERS = [
   {
     id: 'deepseek',
@@ -41,6 +52,11 @@ export const PROVIDERS = [
     price: { input: 0, output: 0 } // hy4-flash 免费
   }
 ]
+
+// 根据环境拿到实际请求 base
+export function getBase(provider) {
+  return IS_ELECTRON ? REAL_BASE[provider.id] : provider.proxyPath
+}
 
 // 从 localStorage 读取某家的 apiKey / 自定义 model
 export function getProviderSettings() {
@@ -131,7 +147,7 @@ export async function streamChat(provider, messages, opts = {}) {
     }
   }
 
-  const base = provider.proxyPath
+  const base = getBase(provider)
   const resp = await fetch(`${base}${provider.chatPath}`, {
     method: 'POST',
     headers: {
