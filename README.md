@@ -55,11 +55,24 @@ AI并排，主要是综合多个AI的输出，给用户更高质量的回答，�
 
 **Mac 用户**：
 1. 打开 [Releases 页面](https://github.com/joey-data-ai/ai-compare/releases)
-2. 下载 `AI 并排-x.x.x-arm64.dmg`（M 系芯片）或 `-x64.dmg`（Intel 芯片）
+2. 下载 `AI并排-x.x.x-arm64.dmg`（M 系芯片）或 `AI并排-x.x.x.dmg`（Intel 芯片）
 3. 打开 dmg → 把图标拖进「应用程序」文件夹
-4. **第一次打开：右键点图标 → 选「打开」**（本应用未买 Apple 签名，直接双击会提示"无法验证开发者"，右键打开即可绕过，一次性操作）
+4. 🔓 **绕过未签名提示**（两种方法，任选）：
 
-**Windows 用户**：即将上线，敬请期待。
+   **方法 1（推荐，最稳）**：打开「终端」，粘贴回车：
+   ```bash
+   xattr -cr /Applications/AI并排.app
+   ```
+
+   **方法 2（右键）**：右键点「AI并排.app」→ 选「打开」→ 弹窗里再点「打开」
+
+   > 为什么要这样？因为本应用没有购买 Apple 开发者签名证书（$99/年），macOS 对互联网下载的未签名软件会拦截一次。执行完上面步骤后，以后直接双击就能打开。
+
+**Windows 用户**：
+1. 打开 [Releases 页面](https://github.com/joey-data-ai/ai-compare/releases)
+2. 下载 `AI并排 Setup x.x.x.exe`
+3. 双击安装
+4. 🔓 **如果弹出蓝色 SmartScreen 窗口**（"Windows 已保护你的电脑"）：点 **「更多信息」** → 再点 **「仍要运行」**。这是因为本应用没有买 Windows 数字签名证书（$300/年），不是病毒，放心使用。
 
 > 💡 桌面客户端和网页版的 API Key 配置是互相独立的（各存各的），第一次打开需要重新填一遍 Key。
 

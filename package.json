@@ -23,7 +23,7 @@
   },
   "build": {
     "appId": "com.aicompare.app",
-    "productName": "AI 并排",
+    "productName": "AI并排",
     "files": [
       "dist/**/*",
       "main.cjs"
